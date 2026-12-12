@@ -2214,17 +2214,11 @@ void GetNewWeapon(ShipData *ships, int shipNo)
                 } else if (chance < weaponChance[position][2]) {
                     weapon = WEAPON_ELECTROBOLT;
                 } else if (chance < weaponChance[position][3]) {
-                    weapon = WEAPON_MISSILE;
-                    if (gameType == GAME_SINGLE_PLAYER) {
-                        weapon = WEAPON_PLASMA;
-                    }
+                    weapon = WEAPON_PLASMA;
                 } else if (chance < weaponChance[position][4]) {
                     weapon = WEAPON_MINE;
                 } else if (chance < weaponChance[position][5]) {
-                    weapon = WEAPON_ELECTROBOLT;
-                    if (gameType == GAME_SINGLE_PLAYER) {
-                        weapon = WEAPON_SMART_BOMB;
-                    }
+                    weapon = WEAPON_SMART_BOMB;
                 } else if (chance < weaponChance[position][6]) {
                     weapon = WEAPON_QUAKE;
                 } else if (chance < weaponChance[position][7]) {
@@ -2261,7 +2255,7 @@ void GetNewDroneWeapon(ShipData *ships, int shipNo)
             ahead = shipIndex[ownShip].distance >= ship->distance;
         }
         selected = ahead;
-        group = selected * 6;
+        group = selected * 7;
 again:
         chance = randWep() % 100;
         if (chance < weaponDrone[group]) {
@@ -2272,7 +2266,9 @@ again:
             weapon = WEAPON_ELECTROBOLT;
         } else if (chance < weaponDrone[group + 3]) {
             weapon = WEAPON_MINE;
-        } else if (chance < weaponDrone[group + 4]) {
+         } else if (chance < weaponDrone[group + 4]) {
+            weapon = WEAPON_PLASMA;
+        } else if (chance < weaponDrone[group + 5]) {
             if (gameData->actTrackNum != 1 && gameData->actTrackNum != 7) {
                 weapon = WEAPON_SHIELD;
             } else if (ship->autopilotCount != 0) {
@@ -2282,7 +2278,7 @@ noWeapon:
                 weapon = 1234;
                 goto done;
             }
-        } else if (chance < weaponDrone[group + 5]) {
+        } else if (chance < weaponDrone[group + 6]) {
             goto noWeapon;
         }
 haveWeapon:
